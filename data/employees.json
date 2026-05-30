@@ -1,0 +1,636 @@
+[
+  {
+    "id": 1,
+    "usn": "1SV24AD002",
+    "name": "ABRAR AHAMED",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 2,
+    "usn": "1SV24AD003",
+    "name": "AKASH",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 3,
+    "usn": "1SV24AD004",
+    "name": "ANANYA.S",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 4,
+    "usn": "1SV24AD005",
+    "name": "ANUSHA A",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 5,
+    "usn": "1SV24AD006",
+    "name": "ASMA BANU",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 6,
+    "usn": "1SV24AD007",
+    "name": "AYESHA FATHIMA",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 7,
+    "usn": "1SV24AD008",
+    "name": "CHANDAN R",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 8,
+    "usn": "1SV24AD009",
+    "name": "CHANDANA BADIGER",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 9,
+    "usn": "1SV24AD010",
+    "name": "CHANDRAKANTH PATIL",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 10,
+    "usn": "1SV24AD012",
+    "name": "DEEPASHREE",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 11,
+    "usn": "1SV24AD013",
+    "name": "DEEPTHI PATEL H.N",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 12,
+    "usn": "1SV24AD014",
+    "name": "GOURI ANIL VANARASE",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 13,
+    "usn": "1SV24AD015",
+    "name": "HARSHITHA S",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 14,
+    "usn": "1SV24AD016",
+    "name": "HEMA N.R.",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 15,
+    "usn": "1SV24AD017",
+    "name": "HEMA NAIKAL",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 16,
+    "usn": "1SV24AD018",
+    "name": "ISHWARIYA S",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 17,
+    "usn": "1SV24AD019",
+    "name": "JEEVAN S P",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 18,
+    "usn": "1SV24AD020",
+    "name": "K SAVITHA IHOLE",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 19,
+    "usn": "1SV24AD022",
+    "name": "KOMALA S K",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 20,
+    "usn": "1SV24AD023",
+    "name": "KRUTIKA PUJER",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 21,
+    "usn": "1SV24AD024",
+    "name": "KUSUMA B.J",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 22,
+    "usn": "1SV24AD025",
+    "name": "KUSUMITHA S",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 23,
+    "usn": "1SV24AD026",
+    "name": "LIKHITH HP",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": [
+      -0.09677040576934814,
+      0.09273692965507507,
+      0.0632561594247818,
+      0.012006807141005993,
+      0.017012281343340874,
+      -0.047460515052080154,
+      -0.0025830334052443504,
+      -0.09801337867975235,
+      0.1924974024295807,
+      -0.05280529335141182,
+      0.2805611789226532,
+      -0.049938563257455826,
+      -0.19977717101573944,
+      -0.14590738713741302,
+      0.01824558526277542,
+      0.11701486259698868,
+      -0.11417721211910248,
+      -0.17629872262477875,
+      -0.09346640855073929,
+      -0.12672264873981476,
+      -0.04216618463397026,
+      0.03250892832875252,
+      0.0216694138944149,
+      0.055836230516433716,
+      -0.13494716584682465,
+      -0.3104313313961029,
+      -0.0272350050508976,
+      -0.16752095520496368,
+      0.0388912633061409,
+      -0.11187644302845001,
+      -0.00012997029989492148,
+      0.08044930547475815,
+      -0.18818050622940063,
+      -0.020388375967741013,
+      -0.044473227113485336,
+      0.04866170510649681,
+      -0.0335686169564724,
+      -0.01802525296807289,
+      0.19499866664409637,
+      0.05715892091393471,
+      -0.1543322056531906,
+      -0.07197447866201401,
+      -0.06707306206226349,
+      0.3335573077201843,
+      0.16475103795528412,
+      0.025143619626760483,
+      0.0035653626546263695,
+      -0.027548961341381073,
+      -0.009056873619556427,
+      -0.16826680302619934,
+      0.07300486415624619,
+      0.2115723341703415,
+      0.1230577901005745,
+      0.04425017908215523,
+      0.025554079562425613,
+      -0.10272376984357834,
+      -0.0032072903122752905,
+      0.027071474120020866,
+      -0.16851040720939636,
+      0.05149039626121521,
+      0.10144670307636261,
+      -0.03217826411128044,
+      -0.08881384134292603,
+      -0.0666612833738327,
+      0.3046514093875885,
+      0.10782665014266968,
+      -0.07651333510875702,
+      -0.1252560019493103,
+      0.2122296392917633,
+      -0.1365109533071518,
+      -0.12743264436721802,
+      0.09066268056631088,
+      -0.14187996089458466,
+      -0.17384536564350128,
+      -0.2509152293205261,
+      0.08201845735311508,
+      0.3179781138896942,
+      0.12616468966007233,
+      -0.21564820408821106,
+      0.02061201073229313,
+      -0.12640568614006042,
+      0.014908472076058388,
+      0.04146520793437958,
+      0.028523830696940422,
+      -0.1135740876197815,
+      0.038755692541599274,
+      -0.1004771813750267,
+      -0.03509027883410454,
+      0.17133186757564545,
+      0.03571053966879845,
+      -0.09379629045724869,
+      0.18481847643852234,
+      -0.03591461479663849,
+      -0.09039558470249176,
+      0.04592134803533554,
+      -0.07326486706733704,
+      0.002280573593452573,
+      0.015928510576486588,
+      -0.11988133937120438,
+      -0.10084501653909683,
+      0.11624927073717117,
+      -0.07188937813043594,
+      -0.00595775106921792,
+      0.1143491342663765,
+      -0.20071259140968323,
+      0.17318923771381378,
+      0.02603142149746418,
+      0.004070119000971317,
+      0.07436996698379517,
+      0.08680800348520279,
+      -0.11381563544273376,
+      -0.08627529442310333,
+      0.21561750769615173,
+      -0.2185196876525879,
+      0.20973171293735504,
+      0.14278408885002136,
+      0.1402430683374405,
+      0.10552776604890823,
+      0.05741637200117111,
+      0.13471701741218567,
+      -0.07126804441213608,
+      -0.004284614697098732,
+      -0.17345476150512695,
+      -0.06375151872634888,
+      0.05629478767514229,
+      -0.020569035783410072,
+      0.0670151636004448,
+      0.08292585611343384
+    ],
+    "faceImage": "faceImage-1780108221449-571943820.jpg"
+  },
+  {
+    "id": 24,
+    "usn": "1SV24AD027",
+    "name": "LIKITHA. C",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 25,
+    "usn": "1SV24AD028",
+    "name": "LOHITH M",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 26,
+    "usn": "1SV24AD029",
+    "name": "MANUPRIYA.K.V",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 27,
+    "usn": "1SV24AD030",
+    "name": "MOHITH GOWDA",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 28,
+    "usn": "1SV24AD031",
+    "name": "NAGARAJ C K",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 29,
+    "usn": "1SV24AD032",
+    "name": "NAGARJUNA N",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 30,
+    "usn": "1SV24AD033",
+    "name": "NIDA IRAM",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 31,
+    "usn": "1SV24AD034",
+    "name": "NISCHITHA M N",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 32,
+    "usn": "1SV24AD035",
+    "name": "NUBIYA FATHIMA",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 33,
+    "usn": "1SV24AD036",
+    "name": "PALLAVI D Y",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 34,
+    "usn": "1SV24AD037",
+    "name": "PANDHARINATH",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 35,
+    "usn": "1SV24AD038",
+    "name": "PAVITHRA",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 36,
+    "usn": "1SV24AD039",
+    "name": "POOJITHA.B",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 37,
+    "usn": "1SV24AD040",
+    "name": "PRASHANTH.B",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 38,
+    "usn": "1SV24AD041",
+    "name": "PRATHIMA.K",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 39,
+    "usn": "1SV24AD042",
+    "name": "PREETAM RATHOD",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 40,
+    "usn": "1SV24AD043",
+    "name": "RAMYA N L",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 41,
+    "usn": "1SV24AD044",
+    "name": "ROHAN S THIRLAPUR",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 42,
+    "usn": "1SV24AD045",
+    "name": "S VRUSHANK",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 43,
+    "usn": "1SV24AD046",
+    "name": "SANIYA M",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 44,
+    "usn": "1SV24AD047",
+    "name": "SANJANA K T",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 45,
+    "usn": "1SV24AD048",
+    "name": "SHARATH.S",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 46,
+    "usn": "1SV24AD049",
+    "name": "SHREENISHA . S",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 47,
+    "usn": "1SV24AD050",
+    "name": "SIDDARTH S",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 48,
+    "usn": "1SV24AD051",
+    "name": "SRIVATSA BHARAT KULKARNI",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 49,
+    "usn": "1SV24AD052",
+    "name": "SUJITH R KUMBAR",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 50,
+    "usn": "1SV24AD053",
+    "name": "SWATHI.M",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 51,
+    "usn": "1SV24AD054",
+    "name": "TAJMIN HALAGERI",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 52,
+    "usn": "1SV24AD055",
+    "name": "TANIYA",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 53,
+    "usn": "1SV24AD056",
+    "name": "THEJAS .K G",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 54,
+    "usn": "1SV24AD057",
+    "name": "VAISHALI GOUDAR",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 55,
+    "usn": "1SV24AD058",
+    "name": "VIKAS BALAJI",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 56,
+    "usn": "1SV24AD059",
+    "name": "VIRUPAKSHI S SAVANUR",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 57,
+    "usn": "1SV24AD060",
+    "name": "YASHASWINI V N",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 58,
+    "usn": "1SV24AD400",
+    "name": "AJAY KULAKARNI",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 59,
+    "usn": "1SV24AD401",
+    "name": "ASHRAF ALI",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 60,
+    "usn": "1SV24AD402",
+    "name": "KUSHALA B R",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 61,
+    "usn": "1SV24AD403",
+    "name": "SHASHANK MUDANNANAVAR",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 62,
+    "usn": "1SV24AD404",
+    "name": "VIRESH MALLAPPA BANAKAR",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  },
+  {
+    "id": 63,
+    "usn": "1SV24AD065",
+    "name": "TEST STUDENT",
+    "department": "AI&DS",
+    "semester": 4,
+    "faceDescriptor": null
+  }
+]
