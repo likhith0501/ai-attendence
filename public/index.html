@@ -327,6 +327,37 @@
         </div>
     </div>
 
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 350px;">
+            <div class="modal-header">
+                <h3>Admin Login</h3>
+                <button id="closeLoginModalBtn" class="modal-close">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required placeholder="Enter admin password" class="form-input">
+                </div>
+                <div id="loginError" class="result-box error" style="display: none; margin: 0 1.5rem 1rem;">
+                    <p>Invalid password</p>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="cancelLogin" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-success">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Button (top right) -->
+    <button id="adminLoginBtn" class="admin-login-btn" style="display: none;">
+        <span>🔒</span>
+    </button>
+    <button id="adminLogoutBtn" class="admin-login-btn" style="display: none;">
+        <span>🔓</span>
+    </button>
+
     <script src="app.js"></script>
 </body>
 </html>

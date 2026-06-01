@@ -7,10 +7,25 @@ const fs = require('fs');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Admin password
+const ADMIN_PASSWORD = 'likhi';
+
+// Simple session storage for authenticated users
+const sessions = new Set();
+
 // Middleware
 app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Auth middleware for protected routes
+const requireAuth = (req, res, next) => {
+    const token = req.headers.authorization;
+    if (!token || !sessions.has(token)) {
+        return res.status(401).json({ success: false, error: 'Unauthorized. Please login.' });
+    }
+    next();
+};
 
 // Create data directory if it doesn't exist
 const dataDir = path.join(__dirname, 'data');
@@ -606,8 +621,8 @@ app.get('/api/students/usn/:usn', (req, res) => {
     }
 });
 
-// Delete student
-app.delete('/api/students/:id', (req, res) => {
+// Delete student (protected - requires admin)
+app.delete('/api/students/:id', requireAuth, (req, res) => {
     try {
         const studentId = parseInt(req.params.id);
         const students = readJSONFile(employeesFile);
@@ -615,6 +630,14 @@ app.delete('/api/students/:id', (req, res) => {
         
         if (studentIndex === -1) {
             return res.status(404).json({ success: false, error: 'Student not found' });
+        }
+        
+        // Delete associated face image if exists
+        if (students[studentIndex].faceImage) {
+            const imagePath = path.join(__dirname, 'uploads', students[studentIndex].faceImage);
+            if (fs.existsSync(imagePath)) {
+                fs.unlinkSync(imagePath);
+            }
         }
         
         const deletedStudent = students[studentIndex];
@@ -635,6 +658,61 @@ app.delete('/api/students/:id', (req, res) => {
     } catch (error) {
         res.status(500).json({ success: false, error: error.message });
     }
+});
+
+// Auth Routes
+// Login
+app.post('/api/auth/login', (req, res) => {
+    try {
+        const { password } = req.body;
+        
+        if (!password) {
+            return res.status(400).json({ success: false, error: 'Password is required' });
+        }
+        
+        if (password === ADMIN_PASSWORD) {
+            // Generate a simple token
+            const token = 'admin_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            sessions.add(token);
+            
+            res.json({ 
+                success: true, 
+                token,
+                message: 'Login successful'
+            });
+        } else {
+            res.status(401).json({ 
+                success: false, 
+                error: 'Invalid password'
+            });
+        }
+    } catch (error) {
+        res.status(500).json({ success: false, error: error.message });
+    }
+});
+
+// Logout
+app.post('/api/auth/logout', requireAuth, (req, res) => {
+    const token = req.headers.authorization;
+    sessions.delete(token);
+    res.json({ success: true, message: 'Logged out successfully' });
+});
+
+// Verify token
+app.get('/api/auth/verify', requireAuth, (req, res) => {
+    res.json({ success: true, message: 'Authenticated' });
+});
+
+// Serve uploaded images
+app.get('/uploads/:filename', (req, res) => {
+    const filename = req.params.filename;
+    const filePath = path.join(__dirname, 'uploads', filename);
+    
+    if (!fs.existsSync(filePath)) {
+        return res.status(404).json({ success: false, error: 'Image not found' });
+    }
+    
+    res.sendFile(filePath);
 });
 
 // Serve the main application for any unmatched routes

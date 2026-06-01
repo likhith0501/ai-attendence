@@ -15,7 +15,9 @@ const state = {
     lastDetectedFace: null,
     registerStream: null,
     registerDetections: [],
-    selectedRegisterStudent: null
+    selectedRegisterStudent: null,
+    authToken: localStorage.getItem('adminToken') || null,
+    isAdmin: false
 };
 
 // DOM Elements
@@ -91,6 +93,16 @@ const elements = {
     newStudentUSN: document.getElementById('newStudentUSN'),
     newStudentDept: document.getElementById('newStudentDept'),
     newStudentSem: document.getElementById('newStudentSem'),
+    
+    // Auth Modal
+    loginModal: document.getElementById('loginModal'),
+    loginForm: document.getElementById('loginForm'),
+    adminPassword: document.getElementById('adminPassword'),
+    closeLoginModalBtn: document.getElementById('closeLoginModalBtn'),
+    cancelLogin: document.getElementById('cancelLogin'),
+    loginError: document.getElementById('loginError'),
+    adminLoginBtn: document.getElementById('adminLoginBtn'),
+    adminLogoutBtn: document.getElementById('adminLogoutBtn'),
     
     // Utilities
     toast: document.getElementById('toast'),
@@ -1022,18 +1034,25 @@ async function renderStudentsList() {
     
     elements.studentsGrid.innerHTML = students.map(student => {
         const isPresent = presentIds.has(student.id);
+        const deleteBtn = state.isAdmin 
+            ? `<button class="btn btn-danger" style="margin-top: 0.5rem; padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="deleteStudent(${student.id}, '${student.name}')" title="Delete Student">🗑 Delete</button>`
+            : '';
+        
         return `
             <div class="student-item">
+                ${getStudentAvatar(student)}
                 <div class="student-details">
                     <h4>${student.name}</h4>
                     <p>${student.usn}</p>
                     <p>Semester ${student.semester} - ${student.department}</p>
                     ${student.faceDescriptor ? '<p style="color: var(--success-color); font-size: 0.8rem;">✓ Face Registered</p>' : ''}
                 </div>
-                <span class="present-badge ${isPresent ? 'present' : 'absent'}">
-                    ${isPresent ? 'Present' : 'Absent'}
-                </span>
-                <button class="btn btn-danger" style="margin-top: 0.5rem; padding: 0.25rem 0.5rem; font-size: 0.75rem;" onclick="deleteStudent(${student.id}, '${student.name}')" title="Delete Student">🗑 Delete</button>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
+                    <span class="present-badge ${isPresent ? 'present' : 'absent'}">
+                        ${isPresent ? 'Present' : 'Absent'}
+                    </span>
+                    ${deleteBtn}
+                </div>
             </div>
         `;
     }).join('');
@@ -1134,6 +1153,139 @@ async function addNewStudent(e) {
     hideLoading();
 }
 
+// Authentication Functions
+function checkAuthStatus() {
+    if (state.authToken) {
+        // Verify token with server
+        fetch('/api/auth/verify', {
+            headers: { 'Authorization': state.authToken }
+        }).then(response => response.json())
+          .then(data => {
+              if (data.success) {
+                  state.isAdmin = true;
+                  updateAuthUI();
+              } else {
+                  state.authToken = null;
+                  state.isAdmin = false;
+                  localStorage.removeItem('adminToken');
+                  updateAuthUI();
+              }
+          })
+          .catch(() => {
+              state.authToken = null;
+              state.isAdmin = false;
+              localStorage.removeItem('adminToken');
+              updateAuthUI();
+          });
+    } else {
+        updateAuthUI();
+    }
+}
+
+function updateAuthUI() {
+    if (state.isAdmin) {
+        elements.adminLoginBtn.style.display = 'none';
+        elements.adminLogoutBtn.style.display = 'flex';
+    } else {
+        elements.adminLoginBtn.style.display = 'flex';
+        elements.adminLogoutBtn.style.display = 'none';
+    }
+}
+
+function openLoginModal() {
+    elements.loginModal.style.display = 'flex';
+    elements.loginForm.reset();
+    elements.loginError.style.display = 'none';
+}
+
+function closeLoginModal() {
+    elements.loginModal.style.display = 'none';
+    elements.loginForm.reset();
+    elements.loginError.style.display = 'none';
+}
+
+async function handleLogin(e) {
+    e.preventDefault();
+    
+    const password = elements.adminPassword.value;
+    
+    try {
+        showLoading('Logging in...');
+        
+        const response = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            state.authToken = data.token;
+            state.isAdmin = true;
+            localStorage.setItem('adminToken', data.token);
+            
+            showToast('Login successful!', 'success');
+            closeLoginModal();
+            updateAuthUI();
+            
+            // Re-render students list to show delete buttons for admin
+            if (document.querySelector('#students-tab.active')) {
+                renderStudentsList();
+            }
+        } else {
+            elements.loginError.style.display = 'block';
+            elements.loginError.querySelector('p').textContent = data.error || 'Invalid password';
+        }
+    } catch (error) {
+        showToast('Login failed: ' + error.message, 'error');
+    }
+    
+    hideLoading();
+}
+
+async function handleLogout() {
+    try {
+        await fetch('/api/auth/logout', {
+            method: 'POST',
+            headers: { 'Authorization': state.authToken }
+        });
+    } catch (error) {
+        // Ignore errors
+    }
+    
+    state.authToken = null;
+    state.isAdmin = false;
+    localStorage.removeItem('adminToken');
+    
+    showToast('Logged out successfully', 'success');
+    updateAuthUI();
+    
+    // Re-render students list to hide delete buttons
+    if (document.querySelector('#students-tab.active')) {
+        renderStudentsList();
+    }
+}
+
+// Helper function to get student avatar HTML
+function getStudentAvatar(student) {
+    if (student.faceImage) {
+        return `
+            <div class="student-avatar">
+                <img src="/uploads/${student.faceImage}" alt="${student.name}">
+            </div>
+        `;
+    } else {
+        // Show initials as placeholder
+        const initials = student.name.split(' ').map(n => n[0]).slice(0, 2).join('');
+        return `
+            <div class="student-avatar">
+                <span class="avatar-placeholder">${initials}</span>
+            </div>
+        `;
+    }
+}
+
 // Event Listeners
 function initEventListeners() {
     // Face Registration
@@ -1210,6 +1362,23 @@ function initEventListeners() {
         if (e.key === 'Escape' && elements.addStudentModal.style.display === 'flex') {
             closeAddStudentModal();
         }
+        if (e.key === 'Escape' && elements.loginModal.style.display === 'flex') {
+            closeLoginModal();
+        }
+    });
+    
+    // Auth Buttons
+    elements.adminLoginBtn.addEventListener('click', openLoginModal);
+    elements.adminLogoutBtn.addEventListener('click', handleLogout);
+    elements.closeLoginModalBtn.addEventListener('click', closeLoginModal);
+    elements.cancelLogin.addEventListener('click', closeLoginModal);
+    elements.loginForm.addEventListener('submit', handleLogin);
+    
+    // Close login modal when clicking outside
+    elements.loginModal.addEventListener('click', (e) => {
+        if (e.target === elements.loginModal) {
+            closeLoginModal();
+        }
     });
 }
 
@@ -1218,6 +1387,9 @@ async function init() {
     showLoading('Initializing AI Attendance Assistant...');
     
     try {
+        // Check authentication status
+        checkAuthStatus();
+        
         // Fetch initial data
         await fetchStudents();
         await updateHeaderStats();

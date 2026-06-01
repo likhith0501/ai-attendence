@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": 1,
+    "studentId": 23,
+    "usn": "1SV24AD026",
+    "studentName": "LIKHITH HP",
+    "department": "AI&DS",
+    "semester": 4,
+    "date": "2026-06-01",
+    "checkIn": "2026-06-01T07:20:00.037Z",
+    "checkOut": null,
+    "type": "facial",
+    "confidence": 0.5193043218427467,
+    "capturedImage": "image-1780298400028-342081611.jpg"
+  }
+]
